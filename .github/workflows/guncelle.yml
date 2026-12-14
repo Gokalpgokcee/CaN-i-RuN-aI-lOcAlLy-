@@ -1,6 +1,6 @@
 name: Siralamayi guncelle
 
-on:
+def on:
   schedule:
     - cron: "*/30 * * * *"      # her 30 dakikada bir (GitHub gecikebilir; anlik degildir)
   workflow_dispatch:             # elle calistirmak icin
