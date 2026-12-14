@@ -1,1 +1,35 @@
+name: Siralamayi guncelle
 
+on:
+  schedule:
+    - cron: "*/30 * * * *"      # her 30 dakikada bir (GitHub gecikebilir; anlik degildir)
+  workflow_dispatch:             # elle calistirmak icin
+
+permissions:
+  contents: write                # tahtalar.json ve durum.json'u depoya kaydetmek icin
+
+concurrency:
+  group: siralama-guncelle
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bagimliliklari kur
+        run: pip install firebase-admin
+      - name: Siralamayi hesapla
+        run: python yonetici/guncelle.py
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          ID_TUZU: ${{ secrets.ID_TUZU }}
+      - name: Degisiklik varsa kaydet
+        run: |
+          git config user.name "flex-bot"
+          git config user.email "flex-bot@users.noreply.github.com"
+          git add docs/tahtalar.json veri/durum.json
+          git diff --cached --quiet || (git commit -m "Siralama guncellendi" && git push)
