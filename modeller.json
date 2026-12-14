@@ -1,0 +1,319 @@
+[
+ {
+  "ad": "Qwen2.5 0.5B",
+  "ram": 1.0,
+  "disk": 0.4,
+  "aciklama": "Çok hafif, basit sohbet",
+  "amac": [
+   "sohbet"
+  ],
+  "ollama": "qwen2.5:0.5b",
+  "aciklama_en": "Very light, basic chat"
+ },
+ {
+  "ad": "TinyLlama 1.1B",
+  "ram": 1.5,
+  "disk": 0.7,
+  "aciklama": "Hafif sohbet",
+  "amac": [
+   "sohbet"
+  ],
+  "ollama": "tinyllama",
+  "aciklama_en": "Light chat"
+ },
+ {
+  "ad": "Qwen2.5 1.5B",
+  "ram": 2.0,
+  "disk": 1.0,
+  "aciklama": "Hafif, Türkçesi fena değil",
+  "amac": [
+   "sohbet",
+   "turkce"
+  ],
+  "ollama": "qwen2.5:1.5b",
+  "aciklama_en": "Light, decent Turkish"
+ },
+ {
+  "ad": "Qwen2.5-Coder 1.5B",
+  "ram": 2.0,
+  "disk": 1.0,
+  "aciklama": "Küçük kod asistanı",
+  "amac": [
+   "kod"
+  ],
+  "ollama": "qwen2.5-coder:1.5b",
+  "aciklama_en": "Small coding assistant"
+ },
+ {
+  "ad": "Llama 3.2 1B",
+  "ram": 2.0,
+  "disk": 1.3,
+  "aciklama": "Hafif genel model",
+  "amac": [
+   "sohbet"
+  ],
+  "ollama": "llama3.2:1b",
+  "aciklama_en": "Light general model"
+ },
+ {
+  "ad": "Gemma 2 2B",
+  "ram": 3.0,
+  "disk": 1.6,
+  "aciklama": "Küçük ama dengeli",
+  "amac": [
+   "sohbet"
+  ],
+  "ollama": "gemma2:2b",
+  "aciklama_en": "Small but balanced"
+ },
+ {
+  "ad": "SmolLM2 1.7B",
+  "ram": 2.5,
+  "disk": 1.8,
+  "aciklama": "Küçük ve hızlı",
+  "amac": [
+   "sohbet"
+  ],
+  "ollama": "smollm2:1.7b",
+  "aciklama_en": "Small and fast"
+ },
+ {
+  "ad": "Qwen2.5 3B",
+  "ram": 3.5,
+  "disk": 1.9,
+  "aciklama": "Küçük, Türkçe destekli",
+  "amac": [
+   "sohbet",
+   "turkce"
+  ],
+  "ollama": "qwen2.5:3b",
+  "aciklama_en": "Small, supports Turkish"
+ },
+ {
+  "ad": "Llama 3.2 3B",
+  "ram": 4.0,
+  "disk": 2.0,
+  "aciklama": "Günlük sohbet için iyi",
+  "amac": [
+   "sohbet"
+  ],
+  "ollama": "llama3.2:3b",
+  "aciklama_en": "Good for everyday chat"
+ },
+ {
+  "ad": "Phi-3 Mini 3.8B",
+  "ram": 4.5,
+  "disk": 2.3,
+  "aciklama": "Mantık ve kod için iyi",
+  "amac": [
+   "kod",
+   "akil"
+  ],
+  "ollama": "phi3:mini",
+  "aciklama_en": "Good at logic and code"
+ },
+ {
+  "ad": "Gemma 3 4B",
+  "ram": 5.0,
+  "disk": 3.3,
+  "aciklama": "Yeni nesil küçük model",
+  "amac": [
+   "sohbet",
+   "turkce"
+  ],
+  "ollama": "gemma3:4b",
+  "aciklama_en": "New-generation small model"
+ },
+ {
+  "ad": "Mistral 7B",
+  "ram": 8.0,
+  "disk": 4.1,
+  "aciklama": "Genel amaçlı",
+  "amac": [
+   "sohbet"
+  ],
+  "ollama": "mistral:7b",
+  "aciklama_en": "General purpose"
+ },
+ {
+  "ad": "Qwen2.5 7B",
+  "ram": 8.0,
+  "disk": 4.7,
+  "aciklama": "Dengeli, Türkçe destekli",
+  "amac": [
+   "sohbet",
+   "kod",
+   "turkce"
+  ],
+  "ollama": "qwen2.5:7b",
+  "aciklama_en": "Balanced, supports Turkish"
+ },
+ {
+  "ad": "Qwen2.5-Coder 7B",
+  "ram": 8.0,
+  "disk": 4.7,
+  "aciklama": "Kod yazmak için çok iyi",
+  "amac": [
+   "kod"
+  ],
+  "ollama": "qwen2.5-coder:7b",
+  "aciklama_en": "Very good at writing code"
+ },
+ {
+  "ad": "DeepSeek-R1 7B",
+  "ram": 8.0,
+  "disk": 4.7,
+  "aciklama": "Adım adım düşünen model",
+  "amac": [
+   "akil",
+   "kod"
+  ],
+  "ollama": "deepseek-r1:7b",
+  "aciklama_en": "Step-by-step reasoning model"
+ },
+ {
+  "ad": "Llama 3.1 8B",
+  "ram": 9.0,
+  "disk": 4.7,
+  "aciklama": "Güçlü genel model",
+  "amac": [
+   "sohbet",
+   "turkce"
+  ],
+  "ollama": "llama3.1:8b",
+  "aciklama_en": "Strong general model"
+ },
+ {
+  "ad": "Gemma 2 9B",
+  "ram": 10.0,
+  "disk": 5.5,
+  "aciklama": "Kaliteli cevaplar",
+  "amac": [
+   "sohbet",
+   "turkce"
+  ],
+  "ollama": "gemma2:9b",
+  "aciklama_en": "High-quality answers"
+ },
+ {
+  "ad": "Mistral Nemo 12B",
+  "ram": 12.0,
+  "disk": 7.1,
+  "aciklama": "Uzun bağlam, genel amaçlı",
+  "amac": [
+   "sohbet"
+  ],
+  "ollama": "mistral-nemo",
+  "aciklama_en": "Long context, general purpose"
+ },
+ {
+  "ad": "Gemma 3 12B",
+  "ram": 12.0,
+  "disk": 8.1,
+  "aciklama": "Kaliteli, Türkçesi iyi",
+  "amac": [
+   "sohbet",
+   "turkce"
+  ],
+  "ollama": "gemma3:12b",
+  "aciklama_en": "High quality, good Turkish"
+ },
+ {
+  "ad": "Phi-4 14B",
+  "ram": 14.0,
+  "disk": 9.1,
+  "aciklama": "Mantık ve kod güçlü",
+  "amac": [
+   "kod",
+   "akil"
+  ],
+  "ollama": "phi4",
+  "aciklama_en": "Strong logic and code"
+ },
+ {
+  "ad": "Qwen2.5 14B",
+  "ram": 16.0,
+  "disk": 9.0,
+  "aciklama": "Çok güçlü, yavaş olabilir",
+  "amac": [
+   "sohbet",
+   "kod",
+   "turkce"
+  ],
+  "ollama": "qwen2.5:14b",
+  "aciklama_en": "Very strong, can be slow"
+ },
+ {
+  "ad": "Qwen2.5-Coder 14B",
+  "ram": 16.0,
+  "disk": 9.0,
+  "aciklama": "İleri seviye kod asistanı",
+  "amac": [
+   "kod"
+  ],
+  "ollama": "qwen2.5-coder:14b",
+  "aciklama_en": "Advanced coding assistant"
+ },
+ {
+  "ad": "DeepSeek-R1 14B",
+  "ram": 16.0,
+  "disk": 9.0,
+  "aciklama": "Daha güçlü düşünen model",
+  "amac": [
+   "akil",
+   "kod"
+  ],
+  "ollama": "deepseek-r1:14b",
+  "aciklama_en": "Stronger reasoning model"
+ },
+ {
+  "ad": "Gemma 3 27B",
+  "ram": 24.0,
+  "disk": 17.0,
+  "aciklama": "Yüksek kalite",
+  "amac": [
+   "sohbet",
+   "turkce"
+  ],
+  "ollama": "gemma3:27b",
+  "aciklama_en": "High quality"
+ },
+ {
+  "ad": "Qwen2.5 32B",
+  "ram": 32.0,
+  "disk": 20.0,
+  "aciklama": "Yüksek kalite",
+  "amac": [
+   "sohbet",
+   "kod",
+   "turkce"
+  ],
+  "ollama": "qwen2.5:32b",
+  "aciklama_en": "High quality"
+ },
+ {
+  "ad": "DeepSeek-R1 32B",
+  "ram": 32.0,
+  "disk": 20.0,
+  "aciklama": "Çok güçlü akıl yürütme",
+  "amac": [
+   "akil",
+   "kod"
+  ],
+  "ollama": "deepseek-r1:32b",
+  "aciklama_en": "Very strong reasoning"
+ },
+ {
+  "ad": "Llama 3.3 70B",
+  "ram": 48.0,
+  "disk": 40.0,
+  "aciklama": "En üst seviye, ağır donanım",
+  "amac": [
+   "sohbet",
+   "kod",
+   "turkce"
+  ],
+  "ollama": "llama3.3:70b",
+  "aciklama_en": "Top tier, heavy hardware"
+ }
+]

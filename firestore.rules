@@ -1,0 +1,87 @@
+rules_version = '2';
+
+// Flex sunucusu - Firestore guvenlik kurallari (ucretsiz Spark plani icin)
+//
+// Ilke: istemciye (exe'ye) guvenme. Istemci sadece HAM veri yazabilir; puani, 'dogrulandi' bilgisini
+// ve siralamayi yonetici betigi (GitHub'da, Admin SDK ile) hesaplar. Admin SDK bu kurallari asar.
+//
+// Koleksiyonlar:
+//   meydan/{uid}         sure olcumu icin baslangic zamani (sunucu saati). Kullanici basina tek belge.
+//   sinir_gonderim/{uid} gonderim sikligi siniri (10 dakikada en fazla bir gonderim).
+//   gonderimler/{id}     sonuclar. Sadece olusturulabilir; okunamaz, degistirilemez, silinemez.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function girisli() {
+      return request.auth != null;
+    }
+
+    function benim(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // ---- Meydan okuma baslangici ----
+    match /meydan/{uid} {
+      // Kullanici sadece kendi baslangic zamanini okuyabilir (gonderimde yansitmak icin).
+      allow get: if benim(uid);
+
+      allow create: if benim(uid)
+        && request.resource.data.keys().hasOnly(['son'])
+        && request.resource.data.son == request.time;
+
+      allow update: if benim(uid)
+        && request.resource.data.keys().hasOnly(['son'])
+        && request.resource.data.son == request.time
+        && request.time > resource.data.son + duration.value(10, 's');
+
+      allow list, delete: if false;
+    }
+
+    // ---- Gonderim sikligi siniri ----
+    match /sinir_gonderim/{uid} {
+      allow create: if benim(uid)
+        && request.resource.data.keys().hasOnly(['son'])
+        && request.resource.data.son == request.time;
+
+      allow update: if benim(uid)
+        && request.resource.data.keys().hasOnly(['son'])
+        && request.resource.data.son == request.time
+        && request.time > resource.data.son + duration.value(10, 'm');
+
+      allow get, list, delete: if false;
+    }
+
+    // ---- Sonuclar ----
+    match /gonderimler/{id} {
+      allow create: if girisli() && gecerliGonderim(request.resource.data);
+      allow get, list, update, delete: if false;
+    }
+
+    function gecerliGonderim(d) {
+      let uid = request.auth.uid;
+      return d.keys().hasOnly(['cihaz_id', 'takma_ad', 'zaman', 'meydan_baslangic', 'exe_sha256', 'surum',
+                               'os', 'cpu', 'gpu', 'ram_gb', 'vram_gb', 'model', 'hiz', 'olcum_turu'])
+        && d.keys().hasAll(['cihaz_id', 'takma_ad', 'zaman', 'meydan_baslangic', 'exe_sha256', 'surum',
+                            'os', 'cpu', 'gpu', 'ram_gb', 'vram_gb', 'model', 'hiz', 'olcum_turu'])
+        // kimlik ve zaman: istemci yalan soyleyemez
+        && d.cihaz_id == uid
+        && d.zaman == request.time
+        && d.meydan_baslangic == get(/databases/$(database)/documents/meydan/$(uid)).data.son
+        // ayni istekte (batch) sinir belgesi de guncellenmis olmali -> sikligi sinirlar
+        && getAfter(/databases/$(database)/documents/sinir_gonderim/$(uid)).data.son == request.time
+        // metin alanlari
+        && d.takma_ad is string && d.takma_ad.size() >= 1 && d.takma_ad.size() <= 24
+        && d.exe_sha256 is string && d.exe_sha256.matches('^[0-9a-f]{64}$')
+        && d.surum is string && d.surum.size() <= 20
+        && d.os is string && d.os.size() <= 80
+        && d.cpu is string && d.cpu.size() <= 80
+        && d.gpu is string && d.gpu.size() <= 80
+        && d.model is string && d.model.size() <= 80
+        // sayisal alanlar (makul sinirlar)
+        && d.ram_gb is number && d.ram_gb >= 0.25 && d.ram_gb <= 4096
+        && d.vram_gb is number && d.vram_gb >= 0 && d.vram_gb <= 512
+        && d.hiz is number && d.hiz >= 0 && d.hiz <= 2000
+        && d.olcum_turu in ['tahmin', 'test'];
+    }
+  }
+}

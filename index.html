@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaN i RuN aI lOcAlLy</title>
+<style>
+  :root { --arka:#f6f7f9; --kart:#ffffff; --yazi:#16181d; --soluk:#5d6470; --cizgi:#dfe3e8; --vurgu:#2f6fed;
+          --yesil:#1b7a3a; --yesil-arka:#e3f6e8; --turuncu:#9a4a00; --turuncu-arka:#fff0d9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --arka:#14161a; --kart:#1d2026; --yazi:#eceef2; --soluk:#9aa2af; --cizgi:#2d323b; --vurgu:#7aa2ff;
+            --yesil:#6fdc8c; --yesil-arka:#16301f; --turuncu:#ffb066; --turuncu-arka:#3a2812; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--arka); color:var(--yazi); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .sayfa { max-width:960px; margin:0 auto; padding:24px 16px 48px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start; justify-content:space-between; }
+  h1 { margin:0; font-size:clamp(1.5rem,4vw,2.2rem); letter-spacing:.5px; }
+  .slogan { margin:4px 0 0; color:var(--soluk); }
+  .dil button { background:var(--kart); color:var(--yazi); border:1px solid var(--cizgi); padding:6px 12px; cursor:pointer; font:inherit; }
+  .dil button:first-child { border-radius:8px 0 0 8px; } .dil button:last-child { border-radius:0 8px 8px 0; border-left:0; }
+  .dil button[aria-pressed="true"] { background:var(--vurgu); color:#fff; border-color:var(--vurgu); }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 12px; }
+  nav button { background:var(--kart); color:var(--yazi); border:1px solid var(--cizgi); border-radius:999px; padding:8px 16px; cursor:pointer; font:inherit; }
+  nav button[aria-selected="true"] { background:var(--vurgu); color:#fff; border-color:var(--vurgu); }
+  .kontrol { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:8px; color:var(--soluk); font-size:.9rem; }
+  .kontrol label { cursor:pointer; color:var(--yazi); }
+  .kap { background:var(--kart); border:1px solid var(--cizgi); border-radius:12px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:560px; }
+  th, td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--cizgi); white-space:nowrap; }
+  th { font-size:.8rem; text-transform:none; color:var(--soluk); font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  td.sira, th.sira { width:3.5rem; color:var(--soluk); } td.sayi { text-align:right; font-variant-numeric:tabular-nums; } th.sayi { text-align:right; }
+  .rozet { display:inline-block; padding:2px 10px; border-radius:999px; font-size:.8rem; font-weight:700; }
+  .rozet.dogrulandi { background:var(--yesil-arka); color:var(--yesil); }
+  .rozet.dogrulanmadi { background:var(--turuncu-arka); color:var(--turuncu); }
+  .bos, .hata { padding:28px 16px; text-align:center; color:var(--soluk); }
+  .hata { color:var(--turuncu); }
+  footer { margin-top:20px; color:var(--soluk); font-size:.88rem; }
+  footer p { margin:6px 0; }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header>
+    <div>
+      <h1 id="marka"></h1>
+      <p class="slogan" id="slogan"></p>
+    </div>
+    <div class="dil" role="group" aria-label="Dil / Language">
+      <button type="button" data-dil="tr">TR</button><button type="button" data-dil="en">EN</button>
+    </div>
+  </header>
+  <nav id="sekmeler" role="tablist"></nav>
+  <div class="kontrol">
+    <label><input type="checkbox" id="sadece"> <span id="sadeceEtiket"></span></label>
+    <span id="guncelleme"></span>
+  </div>
+  <div class="kap">
+    <table>
+      <thead><tr id="baslik"></tr></thead>
+      <tbody id="govde"></tbody>
+    </table>
+    <div class="bos" id="bos" hidden></div>
+    <div class="hata" id="hata" hidden></div>
+  </div>
+  <footer id="dipnot"></footer>
+</div>
+<script>
+"use strict";
+var MARKA = "can i run ai locally";   // imza yazi stili: bir buyuk bir kucuk harf
+var METIN = {
+  tr: { slogan: "Yerel yapay zekâ çalıştıran cihazların sıralaması. Bilgisayarınla racon kes.",
+        kapsam: { tum: "Tüm zamanlar", aylik: "Bu ay", haftalik: "Bu hafta", gunluk: "Bugün" },
+        sadece: "Sadece doğrulananlar", dogrulandi: "Doğrulandı", dogrulanmadi: "Doğrulanmadı",
+        kolonlar: ["#", "Takma ad", "Puan", "Model", "Hız (tok/sn)", "Durum"],
+        bos: "Bu sıralamada henüz kayıt yok.", hata: "Sıralama yüklenemedi. Biraz sonra tekrar dene.",
+        guncelleme: "Son güncelleme: ", yok: "henüz yok",
+        dip: ["Tüm zamanlar sıralamasında sadece doğrulanmış sonuçlar yer alır. Diğer sıralamalarda doğrulanmamış sonuçlar da görünür ve açıkça işaretlenir.",
+              "Doğrulandı = resmi uygulama sürümü + sunucu zamanlı test. Bu, donanım iddialarını tamamen kanıtlamaz; amaç eğlence ve şeffaflıktır.",
+              "Puan = 100 × model boyutu (GB, Q4) + 10 × hız (tok/sn, en fazla 100). Sadece takma ad ve donanım bilgisi toplanır."] },
+  en: { slogan: "Leaderboard of devices running local AI. Flex with your machine.",
+        kapsam: { tum: "All time", aylik: "This month", haftalik: "This week", gunluk: "Today" },
+        sadece: "Verified only", dogrulandi: "Verified", dogrulanmadi: "Unverified",
+        kolonlar: ["#", "Nickname", "Score", "Model", "Speed (tok/s)", "Status"],
+        bos: "No entries on this board yet.", hata: "Could not load the leaderboard. Please try again later.",
+        guncelleme: "Last update: ", yok: "none yet",
+        dip: ["The all-time board only contains verified results. Other boards also show unverified results, clearly marked.",
+              "Verified = official app version + server-timed test. It does not fully prove hardware claims; this is for fun and transparency.",
+              "Score = 100 x model size (GB, Q4) + 10 x speed (tok/s, capped at 100). Only a nickname and hardware info are collected."] }
+};
+var KAPSAMLAR = ["tum", "aylik", "haftalik", "gunluk"];
+
+function degisenHarf(s) {            // "can i run ai locally" -> "CaN i RuN aI lOcAlLy"
+  var buyuk = true, out = "";
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i);
+    if (c.toLowerCase() !== c.toUpperCase()) { out += buyuk ? c.toUpperCase() : c.toLowerCase(); buyuk = !buyuk; }
+    else { out += c; }
+  }
+  return out;
+}
+
+function satirlariHazirla(tahtalar, kapsam, sadeceDogrulanan) {
+  var liste = (tahtalar && tahtalar[kapsam]) || [];
+  var sonuc = [];
+  for (var i = 0; i < liste.length; i++) {
+    if (sadeceDogrulanan && !liste[i].dogrulandi) { continue; }
+    sonuc.push(liste[i]);
+  }
+  return sonuc.map(function (r, i) {        // sira numaralarini filtreden sonra yeniden ver
+    return { sira: i + 1, takma_ad: String(r.takma_ad), puan: Number(r.puan), model: String(r.model),
+             hiz: (typeof r.hiz === "number") ? r.hiz : null, dogrulandi: r.dogrulandi === true };
+  });
+}
+
+var durum = { dil: "tr", kapsam: "tum", veri: null, hata: false, sadece: false };
+
+function el(etiket, metin, sinif) {
+  var e = document.createElement(etiket);
+  if (metin !== undefined && metin !== null) { e.textContent = metin; }   // textContent: takma adlar asla HTML olarak yorumlanmaz
+  if (sinif) { e.className = sinif; }
+  return e;
+}
+
+function ciz() {
+  var T = METIN[durum.dil];
+  document.documentElement.lang = durum.dil;
+  document.getElementById("marka").textContent = degisenHarf(MARKA);
+  document.title = degisenHarf(MARKA);
+  document.getElementById("slogan").textContent = T.slogan;
+  document.getElementById("sadeceEtiket").textContent = T.sadece;
+  Array.prototype.forEach.call(document.querySelectorAll(".dil button"), function (b) {
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-dil") === durum.dil));
+  });
+  var sekmeler = document.getElementById("sekmeler");
+  sekmeler.textContent = "";
+  KAPSAMLAR.forEach(function (k) {
+    var b = el("button", T.kapsam[k]);
+    b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === durum.kapsam));
+    b.addEventListener("click", function () { durum.kapsam = k; ciz(); });
+    sekmeler.appendChild(b);
+  });
+  var baslik = document.getElementById("baslik");
+  baslik.textContent = "";
+  T.kolonlar.forEach(function (k, i) { baslik.appendChild(el("th", k, i === 0 ? "sira" : (i === 2 || i === 4) ? "sayi" : "")); });
+  var govde = document.getElementById("govde");
+  govde.textContent = "";
+  var bos = document.getElementById("bos"), hata = document.getElementById("hata");
+  bos.hidden = true; hata.hidden = true;
+  if (durum.hata) { hata.textContent = T.hata; hata.hidden = false; }
+  else if (durum.veri) {
+    var satirlar = satirlariHazirla(durum.veri.tahtalar, durum.kapsam, durum.sadece);
+    satirlar.forEach(function (r) {
+      var tr = el("tr");
+      tr.appendChild(el("td", r.sira, "sira"));
+      tr.appendChild(el("td", r.takma_ad));
+      tr.appendChild(el("td", r.puan.toLocaleString(durum.dil === "tr" ? "tr-TR" : "en-US"), "sayi"));
+      tr.appendChild(el("td", r.model));
+      tr.appendChild(el("td", r.hiz === null ? "-" : r.hiz.toFixed(1), "sayi"));
+      var td = el("td");
+      td.appendChild(el("span", r.dogrulandi ? T.dogrulandi : T.dogrulanmadi, "rozet " + (r.dogrulandi ? "dogrulandi" : "dogrulanmadi")));
+      tr.appendChild(td);
+      govde.appendChild(tr);
+    });
+    if (!satirlar.length) { bos.textContent = T.bos; bos.hidden = false; }
+  }
+  var u = durum.veri && durum.veri.uretildi;
+  document.getElementById("guncelleme").textContent = T.guncelleme + (u ? new Date(u).toLocaleString(durum.dil === "tr" ? "tr-TR" : "en-US") : T.yok);
+  var dip = document.getElementById("dipnot");
+  dip.textContent = "";
+  T.dip.forEach(function (p) { dip.appendChild(el("p", p)); });
+}
+
+function baslat() {
+  durum.dil = (navigator.language || "en").toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
+  Array.prototype.forEach.call(document.querySelectorAll(".dil button"), function (b) {
+    b.addEventListener("click", function () { durum.dil = b.getAttribute("data-dil"); ciz(); });
+  });
+  document.getElementById("sadece").addEventListener("change", function (e) { durum.sadece = e.target.checked; ciz(); });
+  ciz();
+  fetch("tahtalar.json", { cache: "no-store" })
+    .then(function (y) { if (!y.ok) { throw new Error("HTTP " + y.status); } return y.json(); })
+    .then(function (v) { durum.veri = v; durum.hata = false; ciz(); })
+    .catch(function () { durum.hata = true; ciz(); });
+}
+
+if (typeof module !== "undefined" && module.exports) { module.exports = { degisenHarf: degisenHarf, satirlariHazirla: satirlariHazirla, METIN: METIN }; }
+else { baslat(); }
+</script>
+</body>
+</html>
