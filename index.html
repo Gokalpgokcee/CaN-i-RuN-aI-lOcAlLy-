@@ -179,7 +179,7 @@ function baslat() {
   });
   document.getElementById("sadece").addEventListener("change", function (e) { durum.sadece = e.target.checked; ciz(); });
   ciz();
-  fetch("tahtalar.json", { cache: "no-store" })
+  fetch("docs/tahtalar.json", { cache: "no-store" })
     .then(function (y) { if (!y.ok) { throw new Error("HTTP " + y.status); } return y.json(); })
     .then(function (v) { durum.veri = v; durum.hata = false; ciz(); })
     .catch(function () { durum.hata = true; ciz(); });
